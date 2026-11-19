@@ -67,7 +67,7 @@ object FileIO {
       ("outputSchema", Json.fromString(outSchemaName))
     ) ++ inputTypeOpt.map(t => ("inputType", Json.fromString(t))) ++ outputTypeOpt.map(t => ("outputType", Json.fromString(t)))
 
-    val json = Json.obj(base: _*)
+    val json = Json.obj(base*)
     val p = defsDir.resolve(defName + ".json")
     Files.writeString(p, json.spaces2, StandardCharsets.UTF_8)
     println(s"Wrote defs/${defName}.json at ${p.toAbsolutePath}")

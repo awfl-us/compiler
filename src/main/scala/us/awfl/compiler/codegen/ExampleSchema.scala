@@ -24,7 +24,7 @@ object ExampleSchema {
       if (uniqueSchemas.isEmpty) Json.obj() // unconstrained items
       else if (uniqueSchemas.size == 1) Json.fromJsonObject(uniqueSchemas.head)
       else Json.obj(
-        "anyOf" -> Json.arr(uniqueSchemas.map(s => Json.fromJsonObject(s)): _*)
+        "anyOf" -> Json.arr(uniqueSchemas.map(s => Json.fromJsonObject(s))*)
       )
 
     JsonObject(
@@ -37,7 +37,7 @@ object ExampleSchema {
     val props: Iterable[(String, Json)] = obj.toMap.map { case (k, v) =>
       k -> Json.fromJsonObject(fromJson(v))
     }
-    val required = Json.arr(obj.keys.map(Json.fromString).toList: _*)
+    val required = Json.arr(obj.keys.map(Json.fromString).toList*)
 
     JsonObject(
       "type" -> Json.fromString("object"),

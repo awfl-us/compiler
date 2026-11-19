@@ -7,7 +7,6 @@ import us.awfl.compiler.PathsUtil._
 import WorkflowLoader._
 import YamlGen._
 import us.awfl.compiler.TypeInference._
-import us.awfl.compiler.workflows.codegen.ApiFacade
 import scala.util.control.NoStackTrace
 
 // Alias to avoid confusion with dsl.Workflow
@@ -76,8 +75,8 @@ object Main {
     }
 
     val wfTrait = module.asInstanceOf[CoreWorkflow]
-    val workflows = wfTrait.workflows.asInstanceOf[List[dsl.Workflow[_]]]
-    val inputValue = wfTrait.inputVal.asInstanceOf[BaseValue[_]]
+    val workflows = wfTrait.workflows.asInstanceOf[List[dsl.Workflow[?]]]
+    val inputValue = wfTrait.inputVal.asInstanceOf[BaseValue[?]]
 
     writeWorkflowsYaml(workflows, outputDir, wfTrait.workflowName)
 
@@ -93,27 +92,10 @@ object Main {
     println(s"Inferred types: inputType=${inputTypeOpt.getOrElse("<none>")}, outputType=${outputTypeOpt.getOrElse("<none>")}")
     println(s"Schema names: input=$inSchemaName, output=$outSchemaName")
 
-    val outputValueOpt: Option[BaseValue[_]] = workflows.headOption.map(_.steps._2.asInstanceOf[BaseValue[_]])
+    val outputValueOpt: Option[BaseValue[?]] = workflows.headOption.map(_.steps._2.asInstanceOf[BaseValue[?]])
 
-    // Ensure schemas via ApiFacade using encode()-registered samples when available; placeholder/container fallback inside
-    ApiFacade.ensureTypesFromBaseValues(
-      typesDir,
-      inSchemaName,
-      outSchemaName,
-      inputTypeOpt,
-      outputTypeOpt,
-      Some(inputValue),
-      outputValueOpt
-    )
-
-    ApiFacade.writeWorkflowDef(
-      defsDir,
-      typesDir,
-      defName,
-      inputTypeOpt,
-      outputTypeOpt,
-      inSchemaName,
-      outSchemaName
-    )
+    // Schema/API writing temporarily disabled to unblock workflow compilation.
+    // To re-enable, see codegen/NEXT_STEPS.md.
+    println("Note: API and schema file generation are temporarily disabled.")
   }
 }

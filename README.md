@@ -29,8 +29,8 @@ This repository contains the compiler only. It is not the monorepo and does not 
 ## Quick start
 1) Ensure you have a Scala object that implements `us.awfl.core.Workflow[In, Out]` and exposes at least:
    - `workflowName: String`
-   - `inputVal: us.awfl.dsl.BaseValue[_]`
-   - `workflows: List[us.awfl.dsl.Workflow[_]]`
+   - `inputVal: us.awfl.dsl.BaseValue[?]`
+   - `workflows: List[us.awfl.dsl.Workflow[?]]`
 
 2) From this project directory, run the compiler against your workflow object:
 ```

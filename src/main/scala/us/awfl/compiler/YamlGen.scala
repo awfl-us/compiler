@@ -17,7 +17,7 @@ object YamlGen {
     stringStyle = Printer.StringStyle.DoubleQuoted
   )
 
-  def writeWorkflowsYaml(workflows: List[Workflow[_]], outputDir: Path, baseName: String): List[Path] = {
+  def writeWorkflowsYaml(workflows: List[Workflow[?]], outputDir: Path, baseName: String): List[Path] = {
     if (!Files.exists(outputDir)) Files.createDirectories(outputDir)
     workflows.filter(_.steps._1.nonEmpty).zipWithIndex.map { case (workflow, index) =>
       val yamlWorkflow = us.awfl.yaml.compile(workflow)

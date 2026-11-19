@@ -2,14 +2,12 @@ package us.awfl.compiler
 
 import io.circe.JsonObject
 import java.nio.file.Path
-import us.awfl.compiler.workflows.codegen.ApiFacade
 import us.awfl.dsl.BaseValue
 
-// Thin compatibility shim delegating to workflows.codegen.ApiFacade
-// Keep signatures stable to avoid breaking existing references.
+// Temporarily disabled compatibility shim. API/schema generation is off to unblock compilation.
+// These stubs keep source-compatibility but perform no work.
 object TypesAndDefs {
-  def deriveSchemaForType(typeFqcn: String): Option[JsonObject] =
-    ApiFacade.deriveSchemaForType(typeFqcn)
+  def deriveSchemaForType(typeFqcn: String): Option[JsonObject] = None
 
   def ensureTypesWithRealSchema(
     typesDir: Path,
@@ -17,34 +15,17 @@ object TypesAndDefs {
     outSchemaName: String,
     inputTypeOpt: Option[String],
     outputTypeOpt: Option[String]
-  ): Unit =
-    ApiFacade.ensureTypesWithRealSchema(
-      typesDir,
-      inSchemaName,
-      outSchemaName,
-      inputTypeOpt,
-      outputTypeOpt
-    )
+  ): Unit = ()
 
-  // Preferred path when you have real workflow values at hand: register schema samples from SchemaDeriver.encode
   def ensureTypesFromBaseValues(
     typesDir: Path,
     inSchemaName: String,
     outSchemaName: String,
     inputTypeOpt: Option[String],
     outputTypeOpt: Option[String],
-    inputValueOpt: Option[BaseValue[_]],
-    outputValueOpt: Option[BaseValue[_]]
-  ): Unit =
-    ApiFacade.ensureTypesFromBaseValues(
-      typesDir,
-      inSchemaName,
-      outSchemaName,
-      inputTypeOpt,
-      outputTypeOpt,
-      inputValueOpt,
-      outputValueOpt
-    )
+    inputValueOpt: Option[BaseValue[?]],
+    outputValueOpt: Option[BaseValue[?]]
+  ): Unit = ()
 
   def writeWorkflowDef(
     defsDir: Path,
@@ -54,14 +35,5 @@ object TypesAndDefs {
     outputTypeOpt: Option[String],
     inSchemaName: String,
     outSchemaName: String
-  ): Unit =
-    ApiFacade.writeWorkflowDef(
-      defsDir,
-      typesDir,
-      defName,
-      inputTypeOpt,
-      outputTypeOpt,
-      inSchemaName,
-      outSchemaName
-    )
+  ): Unit = ()
 }

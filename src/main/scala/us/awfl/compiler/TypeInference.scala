@@ -15,12 +15,9 @@ object TypeInference {
   }
 
   // Derive workflow Input/Result type names when they are provided via inherited type members.
-  // Specifically handle Agents that extend us.awfl.workflows.traits.ToolWorkflow, which overrides
-  // its type members to ToolWorkflow.Input and ToolWorkflow.Result. In such cases we should
-  // canonically use the parent trait's type members instead of <Agent>.Input/<Agent>.Result.
-  //
-  // Note: We return type names as strings for downstream schema naming. Actual schema derivation
-  // uses runtime BaseValue samples via ApiFacade.ensureTypesFromBaseValues.
+  // Specifically handle Agents that extend us.awfl.workflows.traits.ToolWorkflow, whose subclasses
+  // override abstract type members Input/Result with their own concrete nested types.
+  // We must return the subclass-overridden types, not the base ToolWorkflow members.
   def inferInOutTypes(fqcn: String): (Option[String], Option[String]) = {
     val toolWorkflowFqcn = "us.awfl.workflows.traits.ToolWorkflow"
 
@@ -38,11 +35,11 @@ object TypeInference {
     } yield tw.isAssignableFrom(m)).getOrElse(false)
 
     if (isToolWorkflow) {
-      // Minimal validation signal in logs to aid troubleshooting without changing caller flow
-      println(s"TypeInference: Detected ToolWorkflow inheritance for $fqcn; using $toolWorkflowFqcn.Input/Result")
-      (Some(s"$toolWorkflowFqcn.Input"), Some(s"$toolWorkflowFqcn.Result"))
+      // Use subclass-overridden nested Input/Result types
+      println(s"TypeInference: Detected ToolWorkflow inheritance for $fqcn; using ${fqcn}.Input/Result (overridden)")
+      (Some(s"$fqcn.Input"), Some(s"$fqcn.Result"))
     } else {
-      // Fallback: callers will default to <fqcn>.Input and a known Result type
+      // Fallback: callers will default to <fqcn>.Input and a known Result type where applicable
       (None, None)
     }
   }

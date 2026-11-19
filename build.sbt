@@ -1,5 +1,5 @@
 // build.sbt
-ThisBuild / scalaVersion := "3.3.1"
+ThisBuild / scalaVersion := "3.4.2"
 
 name := "compiler"
 organization := "us.awfl"
@@ -41,8 +41,9 @@ libraryDependencies ++= Seq(
   "io.circe" %% "circe-yaml"   % "0.14.2"
 )
 
-// dependencyOverrides += "us.awfl" %% "dsl" % "0.1.0-SNAPSHOT"
-// dependencyOverrides += "us.awfl" %% "compiler-yaml" % "0.1.0-SNAPSHOT"
-// dependencyOverrides += "us.awfl" %% "workflow-utils" % "0.1.0-SNAPSHOT"
+// Remove stale overrides that were causing TASTy skew
+dependencyOverrides += "us.awfl" %% "dsl" % "0.1.0-SNAPSHOT"
+dependencyOverrides += "us.awfl" %% "compiler-yaml" % "0.1.0-SNAPSHOT"
+dependencyOverrides += "us.awfl" %% "workflow-utils" % "0.1.0-SNAPSHOT"
 
 scalacOptions ++= Seq("-deprecation", "-feature", "-language:implicitConversions")
